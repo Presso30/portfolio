@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Titre } from "./titre";
+import { BackgroundBeams } from "@/components/ui/background-beams";
 import { Phone, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -92,12 +94,11 @@ export function Contact() {
     ) : null;
 
   return (
-    <section id="message" aria-labelledby="message-h" className="py-24 sm:py-32">
+    <section id="message" aria-labelledby="message-h" className="relative isolate overflow-hidden py-24 sm:py-32">
+      <BackgroundBeams className="-z-10 opacity-60 motion-reduce:hidden" />
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <h2 id="message-h" className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-medium">
-            Contact
-          </h2>
+          <Titre id="message-h">Contact</Titre>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Pour un projet ou une mission, écrivez-moi : je réponds en général le jour même.
           </p>

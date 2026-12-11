@@ -1,5 +1,7 @@
 "use client";
 import { motion } from "motion/react";
+import { Titre } from "./titre";
+import { MagicCard } from "@/components/ui/magic-card";
 import { Check, ShoppingBag, PenLine } from "lucide-react";
 
 // Projets livrés à des clients de PRESSO. Faits repris de leurs dossiers (mysanvi/docs/SUIVI.md,
@@ -68,7 +70,9 @@ function Studio() {
 function Project({ name, kind, children, visual, status, stack }: { name: string; kind: string; children: React.ReactNode; visual: React.ReactNode; status: string; stack: string }) {
   return (
     <article className="flex flex-col gap-4">
-      <div className="relative h-[300px] overflow-hidden rounded-2xl border border-line bg-surface">{visual}</div>
+      <MagicCard className="h-[300px] rounded-2xl" gradientSize={260} gradientFrom="#5ab9fc" gradientTo="#2b5277" gradientColor="#1a2030">
+        <div className="relative h-[300px]">{visual}</div>
+      </MagicCard>
       <p className="mt-2 text-sm text-muted-foreground">{kind}</p>
       <h3 className="text-2xl font-medium">{name}</h3>
       <p className="max-w-[56ch] leading-relaxed">{children}</p>
@@ -82,15 +86,13 @@ export function Clients() {
   return (
     <section id="clients" aria-labelledby="clients-h" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 id="clients-h" className="max-w-3xl text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-medium">
-          Un site et une boutique pour des clients de PRESSO
-        </h2>
+        <Titre id="clients-h" className="max-w-3xl">Un site et une boutique pour des clients de PRESSO</Titre>
         <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-8">
           <Project
             name="The Brand Ateliers"
             kind="Agence de communication et de tourisme, Cotonou · 2026"
             visual={<Studio />}
-            status="Site construit avec son espace d'administration, mise en ligne à venir. Référencement noté 100/100 au test Lighthouse."
+            status="Site construit avec son espace d'administration, mise en ligne à venir. Référencement noté 100 sur 100 au test Lighthouse."
             stack="Next.js, Sanity, PostgreSQL, FedaPay"
           >
             Un site complet où les visiteurs réservent un circuit, achètent un e-book ou en reçoivent un extrait contre leur email. La cliente change

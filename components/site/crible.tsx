@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Titre } from "./titre";
+import { ScrollTilt } from "@/components/ui/container-scroll-animation";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { Tools } from "./tools";
@@ -81,9 +83,7 @@ export function Crible() {
     <section id="crible" aria-labelledby="crible-h" className="py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
-          <h2 id="crible-h" className="text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-medium">
-            Crible, un outil de tests de recrutement en ligne
-          </h2>
+          <Titre id="crible-h" className="text-[clamp(2.4rem,5vw,4rem)] leading-[1.02]">Crible, un outil de tests de recrutement en ligne</Titre>
           <p className="mt-6 text-lg leading-relaxed">
             Un candidat passe son épreuve chronométrée dans le navigateur, même si sa connexion coupe. L&apos;équipe corrige à l&apos;aveugle,
             puis exporte les résultats en Excel ou en PDF.
@@ -99,14 +99,16 @@ export function Crible() {
             Demander une démo <span aria-hidden>→</span>
           </a>
         </div>
+        <ScrollTilt className="lg:col-span-7">
         <div
-          className="relative overflow-hidden rounded-2xl bg-paper-bg pt-8 pl-8 sm:pt-12 sm:pl-12 lg:col-span-7"
+          className="relative overflow-hidden rounded-2xl bg-paper-bg pt-8 pl-8 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] sm:pt-12 sm:pl-12"
           role="img"
           aria-label="Une épreuve Crible : test SQL de 45 minutes, question 3 sur 12, le chronomètre tourne et une réponse se coche"
         >
           <TestScreen />
           <BorderBeam size={120} duration={9} colorFrom="#5ab9fc" colorTo="var(--paper-accent)" borderWidth={2} />
         </div>
+        </ScrollTilt>
       </div>
     </section>
   );

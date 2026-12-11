@@ -1,4 +1,5 @@
 import { Timeline, type TimelineEntry } from "@/components/ui/timeline";
+import { Titre } from "./titre";
 import { asset } from "@/lib/site";
 
 const exp: [string, string, string?][] = [
@@ -43,9 +44,7 @@ export function Parcours() {
     <section id="parcours" aria-labelledby="parcours-h" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="parcours-h" className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-medium">
-            Parcours en data et IA
-          </h2>
+          <Titre id="parcours-h">Parcours en data et IA</Titre>
           <a href={asset("/CV-Peniel-Toton-2026.pdf")} className="font-medium text-cornflower underline-offset-4 hover:underline">
             Télécharger mon CV <span aria-hidden>→</span>
           </a>

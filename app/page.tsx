@@ -1,4 +1,5 @@
 import { Nav } from "@/components/site/nav";
+import { BandeOutils } from "@/components/site/bande-outils";
 import { Hero } from "@/components/site/hero";
 import { Clients } from "@/components/site/clients";
 import { Crible } from "@/components/site/crible";
@@ -18,6 +19,7 @@ export default function Home() {
       <Nav />
       <main id="contenu" tabIndex={-1} className="outline-none">
         <Hero />
+        <BandeOutils />
         <Clients />
         <Crible />
         <Projets />

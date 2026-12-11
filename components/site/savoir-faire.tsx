@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "motion/react";
+import { Titre } from "./titre";
 
 const DOMAINES = [
   {
@@ -16,9 +17,7 @@ export function SavoirFaire() {
     <section id="savoir-faire" aria-labelledby="sf-h" className="border-y border-line bg-surface py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-          <h2 id="sf-h" className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-medium lg:col-span-7">
-            Ce que je construis, et avec quels outils
-          </h2>
+          <Titre id="sf-h" className="lg:col-span-7">Ce que je construis, et avec quels outils</Titre>
           <p className="leading-relaxed text-muted-foreground lg:col-span-4 lg:col-start-9 lg:self-end">
             Pour un site, une boutique en ligne ou une automatisation, je travaille aussi avec PRESSO, mon agence au Bénin.
           </p>

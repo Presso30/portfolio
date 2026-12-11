@@ -1,18 +1,20 @@
 "use client";
-/* Sons de boutons (button-sounds, Josh W. Comeau, MIT). Volume bas, bouton pour couper, choix gardé.
-   Sous 640 px le bouton pour couper est caché : aucun son sur téléphone. */
-import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+/* Sons de boutons (button-sounds, Josh W. Comeau, MIT). Volume bas, choix gardé dans le navigateur.
+   Aucun son sous 640 px (téléphone) : le bouton y est caché. Le bouton montre un petit égaliseur
+   qui bouge quand le son est actif, comme les barres du projet fongbe. */
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { asset } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const KEY = "sons-boutons";
+const Ctx = createContext<{ on: boolean; toggle: () => void }>({ on: false, toggle: () => {} });
 
-export function SoundToggle() {
-  const [on, setOn] = useState(true);
-  const btn = useRef<HTMLButtonElement>(null);
+export function SoundProvider({ children }: { children: React.ReactNode }) {
+  const [on, setOn] = useState(false);
+  const onRef = useRef(false);
   const clic = useRef<HTMLAudioElement | null>(null);
   const inter = useRef<HTMLAudioElement | null>(null);
-  const onRef = useRef(on);
 
   useEffect(() => {
     const saved = localStorage.getItem(KEY) !== "off";
@@ -22,14 +24,13 @@ export function SoundToggle() {
     inter.current = new Audio(asset("/sons/interrupteur.mp3"));
     clic.current.volume = 0.3;
     inter.current.volume = 0.3;
+    const wide = window.matchMedia("(min-width: 640px)");
     const play = (e: MouseEvent) => {
-      const visible = btn.current && btn.current.getClientRects().length > 0;
-      if (!onRef.current || !visible) return;
+      if (!onRef.current || !wide.matches) return;
       const el = (e.target as HTMLElement).closest("[data-sound], button");
-      if (!el || el === btn.current) return;
-      const a = clic.current!;
-      a.currentTime = 0;
-      a.play().catch(() => {});
+      if (!el || el.hasAttribute("data-sound-toggle")) return;
+      clic.current!.currentTime = 0;
+      clic.current!.play().catch(() => {});
     };
     document.addEventListener("click", play);
     return () => {
@@ -38,27 +39,50 @@ export function SoundToggle() {
     };
   }, []);
 
-  const toggle = () => {
-    const next = !on;
-    setOn(next);
+  const toggle = useCallback(() => {
+    const next = !onRef.current;
     onRef.current = next;
+    setOn(next);
     localStorage.setItem(KEY, next ? "on" : "off");
     if (next && inter.current) {
       inter.current.currentTime = 0;
       inter.current.play().catch(() => {});
     }
-  };
+  }, []);
 
+  return <Ctx.Provider value={{ on, toggle }}>{children}</Ctx.Provider>;
+}
+
+const BARS = [0.55, 1, 0.7, 0.9];
+
+export function SoundToggle({ className, label = true }: { className?: string; label?: boolean }) {
+  const { on, toggle } = useContext(Ctx);
+  const reduce = useReducedMotion();
   return (
     <button
-      ref={btn}
       type="button"
+      data-sound-toggle
       onClick={toggle}
       aria-pressed={on}
-      aria-label="Sons des boutons"
-      className="hidden size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:text-foreground sm:grid"
+      aria-label="Sons de l'interface"
+      title={on ? "Couper les sons" : "Activer les sons"}
+      className={cn(
+        "hidden h-10 items-center gap-2 rounded-lg px-2.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground sm:inline-flex",
+        className,
+      )}
     >
-      {on ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+      <span aria-hidden className="flex h-4 items-end gap-[3px]">
+        {BARS.map((h, i) => (
+          <motion.span
+            key={i}
+            className={cn("h-full w-[3px] origin-bottom rounded-sm", on ? "bg-cornflower" : "bg-current")}
+            initial={false}
+            animate={on && !reduce ? { scaleY: [h * 0.35, h, h * 0.5, h * 0.85, h * 0.35] } : { scaleY: on ? h : 0.2 }}
+            transition={on && !reduce ? { duration: 1 + i * 0.17, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
+          />
+        ))}
+      </span>
+      {label && <span aria-hidden>{on ? "son" : "muet"}</span>}
     </button>
   );
 }

@@ -1,3 +1,5 @@
+import { Titre } from "./titre";
+
 const PROJETS: [string, string, string?][] = [
   ["Analyse de matchs de football", "Tendances dans des historiques de matchs, avec pandas et Matplotlib.", "https://github.com/Presso30/analyse-matchs-football"],
   ["Kaggle, calories brûlées", "Prédire les calories d'une séance, avec Ridge, Random Forest et XGBoost."],
@@ -15,9 +17,7 @@ export function Premiers() {
     <section id="premiers" aria-labelledby="premiers-h" className="py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
-          <h2 id="premiers-h" className="text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1] font-medium">
-            Premiers projets data
-          </h2>
+          <Titre id="premiers-h" className="text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1]">Premiers projets data</Titre>
           <ul className="mt-10">
             {PROJETS.map(([name, text, href]) => (
               <li key={name} className="border-b border-line py-5 first:pt-0">

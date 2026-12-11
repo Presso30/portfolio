@@ -1,5 +1,8 @@
 "use client";
 import { forwardRef, useRef } from "react";
+import { Titre } from "./titre";
+import { MagicCard } from "@/components/ui/magic-card";
+import { NumberTicker } from "@/components/ui/number-ticker";
 import { Bot, Check, FolderOpen } from "lucide-react";
 import { Terminal, TypingAnimation, AnimatedSpan } from "@/components/ui/terminal";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
@@ -9,7 +12,9 @@ import { Wave } from "./hero";
 function Card({ title, children, visual, stack, foot }: { title: string; children: React.ReactNode; visual: React.ReactNode; stack: string; foot?: React.ReactNode }) {
   return (
     <article className="group flex flex-col gap-4">
-      <div className="relative h-[260px] overflow-hidden rounded-2xl border border-line bg-surface">{visual}</div>
+      <MagicCard className="h-[260px] rounded-2xl" gradientSize={240} gradientFrom="#5ab9fc" gradientTo="#2b5277" gradientColor="#1a2030">
+        <div className="relative h-[260px]">{visual}</div>
+      </MagicCard>
       <h3 className="mt-2 text-xl font-medium">{title}</h3>
       <p className="leading-relaxed">{children}</p>
       <p className="text-sm leading-relaxed text-muted-foreground">{stack}</p>
@@ -74,9 +79,7 @@ export function Projets() {
   return (
     <section id="projets" aria-labelledby="projets-h" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 id="projets-h" className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-medium">
-          Trois autres projets
-        </h2>
+        <Titre id="projets-h">Trois autres projets</Titre>
         <div className="mt-12 grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           <Card
             title="L'inventaire des outils d'un projet"
@@ -122,7 +125,7 @@ export function Projets() {
               </div>
             }
           >
-            Un modèle qui écrit ce qu&apos;on dit en fongbe, entraîné sur 137 heures d&apos;enregistrements. Un tiers de ses erreurs ne portent que sur le ton.
+            Un modèle qui écrit ce qu&apos;on dit en fongbe, entraîné sur <NumberTicker value={137} className="text-cornflower tabular-nums" /> heures d&apos;enregistrements. Un tiers de ses erreurs ne portent que sur le ton.
           </Card>
 
           <Card
